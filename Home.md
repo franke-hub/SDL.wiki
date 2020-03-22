@@ -13,6 +13,7 @@ Create a project subdirectory, the place where you want this repository to resid
 For exposition purposes, we'll call that subdirectory ~/project.
 Clone or download this entire repository into that repository.
 As an aside, I personally have a set of files that I share among real and virtual machine residing in /home/data on every machine. This repository resides in /home/data/home, and my $HOME directory links there as follows:
+
     ~/bat -> /home/data/home/bat
     ~/bin (Local)
     ~/obj (Local)
