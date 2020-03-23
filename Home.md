@@ -1,8 +1,6 @@
 Welcome to the Project wiki!
 
-BUILD INSTRUCTIONS ARE A WORK IN PROGRESS. DON'T USE THEM YET.
-
-This is basically my development environment. It include batch files, make files, multiple libraries and multiple sample programs. They all compile in current versions of Cygwin, Fedora, and Ubuntu. Since there are some programs here written in 2007 that haven't been compiled in a while, so that might not be completely accurate.
+This is basically my development environment. It include batch files, make files, multiple libraries and multiple sample programs. They all compile in current versions of Cygwin, Fedora, and Ubuntu. Since there are some programs here written in 2007 that haven't been compiled in years, so "all" might be a slight exaggeration.
 
 ## Build environment.
 
@@ -104,6 +102,5 @@ Building dll versions of these libraries is also simple:
     cd ~/project/obj/cpp/dll
     make
 
-## The com library
-
-The com library is the first library built. The include files can be found in ~/project/src/cpp/inc/com, the library sources in ~/project/src/cpp/lib/com, and test case sources in ~/project/src/cpp/lib/com/Test. The library tests are built from ~/project/obj/cpp/lib/com/Test using `make all`.
+## Content
+* [The C++ libraries](https://github.com/franke-hub/Project/wiki/The-C-----Libraries).
