@@ -14,8 +14,9 @@ This distribution is NOT READY for public use.
 * This Wiki needs better structure.
 * The build instructions are incomplete.
 * Some code needs to be removed.
-** Some is duplicated from other distributions.
-** Some is experimental and of no value.
+  * It may be duplicated from other distributions.
+  * It may be experimental and of no value.
+* Some code needs to be explained.
 
 ## General notes
 Almost all code is object oriented, using Java-like object containers. For example, a C++ thread object is called a Thread. In C++, the Thread object is located in Thread.h and its implementation is in Thread.cpp. The methods `start()` and `run()` operate similarly to the Java library implementation.
