@@ -48,7 +48,6 @@ Update these Machine/settings to configure your machine:
   * Monitor count: 1
   * (Defaults for all other Display settings)
     * Graphics Controller: VMSVGA
-      * I have VboxVGA selected on all my other current virtual machines. I might have changed this trying to fix a full-screen issue, or might have caused my full-screen issue by changing this setting. Use the VMSVGA default for now.
 * Storage (set during machine creation)
 * Audio (use defaults)
 * Network/Adapter1
@@ -62,5 +61,51 @@ Update these Machine/settings to configure your machine:
 * Shared Folders (Defaulted, NONE)
 * User Interface (Defaulted)
 
+## Ubuntu installation
+Download the ISO installation image from: https://ubuntu.com/download/desktop
 
+Use the latest LTS (Long Term Support) image. Currently this is version 18.04.4, but I've already downloaded the 18.04.2 image and am going to use that. This shouldn't matter much, but be aware. In any case, Ubuntu could release 18.04.5 tomorrow and it would be impossible to keep all the documentation 100% up to date.
 
+This is a 1.9G download to "ubuntu-18.04.2-desktop-amd64.iso". Keep it in a safe place in case you need to use it again.
+
+Load the ISO image onto your virtual DVD player.
+* From the VirtualBox manager, select Settings/Storage. 
+* Click on the blue CD icon on the right side of the screen, to the right of "IDE Secondary Master" selector.
+  * Select "Choose a Disk File"
+  * Select "ubuntu-18.04.2-desktop-amd64.iso", locating it if necessary.
+* Close the Settings window. You're ready to begin installation.
+* Click "Start" to start the virtual machine. It should boot from the installation disk.
+* When the Welcome screen appears, select "Install Ubuntu"
+* Select keyboard layout (I use the default English(US)) and click continue.
+* The defaults are good enough for "Updates and other software". Click continue.
+* The default installation type, Erase disk and install Ubuntu, is OK. Click Install Now.
+* Write the changes to disks? Select Continue.
+* Select your time zone, then Continue.
+* Type in the information requested. I use the same username and password for all my virtual machines, and pick a better computer name than the default. Let's call this one Ubuntu, then click Continue.
+* Be advised: installation takes a while and you're now free to do other things in the meantime.
+  * As you may have already surmised by now, I adding these instructions to the Wiki while performing the actions. We have gotten to the "Installation Complete" panel quicker than I expected. Click "Restart Now".
+* For me, the installation media has been automatically removed, so I just pressed enter.
+  * If not, select Devices/Optical Drives/Remove disk from optical drive.
+* Click your name and enter your password.
+* First time initialization, click next
+  * Set up livepatch? No, just click next. (Setting up livepatch requires additional steps.)
+  * Help improve Ubuntu? Make a choice and click next.
+  * You're ready to go! Click Done.
+* Install the updates? Sure. It's a good idea to keep all your software current.
+  * Apparently, this runs in the background, and slows down the machine considerably. The bottom icon (Circle-A) can be used open the updater to see what it's doing. Eventually it comes up with a Restart Now/Later selector. I usually pick Now rather than later.
+* Let's install the VirtualBox additions. (Including an error recovery scenario)
+  * Click on Devices/Insert Guest additions CD Image. You may need to right-click on the VBox_GAs_ CD icon, select Open, and on the new panel select Run.
+  * "Would you like to run it?" screen, select Run. FAILED: need packages gcc, make and perl.
+    * Click the 9 dot search bar on the bottom left of the screen. Select XTerm, then install it and launch it.
+    * In this window, type "sudo apt install gcc make perl"
+  * Retry: Right click on the VBox_GAs icon, select open, and on the new screen select Run. Much better.
+  * Reboot: Select the power icon on the top right, select the power icon in the resultant menu, select restart. After the reboot, when you select the square fullscreen icon in the top right you should wind up with a full screen window.
+* That's enough for today, except that we're going to create a VirtualBox checkpoint. These checkpoints save the entire state of the virtual machine and can be quite useful.
+  * Log in as usual. Right click on the VBox_GAs icon and click eject, virtually removing the guest additions CD.
+  * Click Machine, APCI shutdown. This is like clicking on your power button.
+  * From the VirtualBox Manager, click the TAKE camera icon (to create a snapshot.)
+  * Name your snapshot. For this, we'll use "installation complete". Mostly I use the date as a snapshot name.
+    * Verify that the Current State is the same as the snapshot by moving your cursor away from and back to the current state entry. If not, click on Current State and take yet another snapshot. (VirtualBox is not 100% glitch-free.)
+  * When you want to resume, just select Current State and then the green Start arrow.
+
+Since you now know how to operate a virtual machine, these startup/boot instructions will not be repeated. The steps needed to complete the installation will be done from an xterm window. You can always use VirtualBox snapshots to recover if you make some sort of build mistake. 
