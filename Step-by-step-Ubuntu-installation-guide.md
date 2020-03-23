@@ -39,7 +39,7 @@ Update these Machine/settings to configure your machine:
   * Execution cap: 100%
   * Extended features: UNchecked
 
-* System/Acceleration (Unchanged, I think)
+* System/Acceleration (Defaulted)
   * Paravirtualization Interface: Default
   * Hardware Virtualization: CHECK Enable Nested Paging
 
@@ -57,7 +57,8 @@ Update these Machine/settings to configure your machine:
   * (All else defaulted)
 
 * Serial Ports (Defaulted, NONE)
-* USB (Defaulted, USB 3.0 (xHCI) Controller selected)
+* USB (You can leave this defaulted)
+  * CHECK USB 3.0 (xHCI) Controller
 * Shared Folders (Defaulted, NONE)
 * User Interface (Defaulted)
 
