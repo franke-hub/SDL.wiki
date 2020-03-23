@@ -10,13 +10,13 @@ Libraries are built using:
 
     cd ~/project/obj/cpp/lib
     make 
-    \#\# This creates all four libraries
+    ## This creates all four libraries
 
 or
 
     cd ~/project/obj/cpp/dll
     make
-    \#\# This creates DLL or .so 
+    ## This creates DLL or .so libraries
 
 Library tests are built using: 
 
