@@ -34,5 +34,5 @@ While I have dabbled in some areas, it's just that, dabbling. For example, The n
 As noted, these are incomplete
 
 ## Content
-* [The C++ libraries](https://github.com/franke-hub/Project/wiki/The-C-----Libraries).
+* [The C++ libraries](https://github.com/franke-hub/Project/wiki/Included-Libraries).
 
