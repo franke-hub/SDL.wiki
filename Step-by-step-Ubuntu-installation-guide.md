@@ -47,7 +47,8 @@ Update these Machine/settings to configure your machine:
   * Video Memory: 32 MB
   * Monitor count: 1
   * (Defaults for all other Display settings)
-
+    * Graphics Controller: VMSVGA
+      * I have VboxVGA selected on all my other current virtual machines. I might have changed this trying to fix a full-screen issue, or might have caused my full-screen issue by changing this setting. Use the VMSVGA default for now.
 * Storage (set during machine creation)
 * Audio (use defaults)
 * Network/Adapter1
