@@ -2,12 +2,11 @@ This Wiki contains a list of actions needed to make the project useful. Addition
 
 ## In-progress list
 An unordered list of things currently in progress.
-* Remove unwanted files.
 * Document "from scratch" build of Ubuntu environment.
+* Test issue tracker (using jpeg dependency example.)
 
 ## TODO list 
 The ordered list of things that need to be done that haven't been started.
-* Test issue tracker (using jpeg dependency example.)
 * Remove C++ ijg.com jpeg dependency.
 * Maybe
   * Consider renaming distribution to something better than "Project"
@@ -15,6 +14,7 @@ The ordered list of things that need to be done that haven't been started.
 
 ## DONE list 
 The ordered list of things already completed. The first item is most recent. The last is the least recent.
+* Remove unwanted files.
 * Learn enough github markup to start this Wiki, then learn by doing.
 * Initial commit (to github.)
 * Refresh ~/.git subdirectory, completely hiding removed imported code.
