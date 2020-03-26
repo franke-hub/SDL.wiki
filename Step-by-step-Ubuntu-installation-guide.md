@@ -93,7 +93,7 @@ Load the ISO image onto your virtual DVD player.
   * You're ready to go! Click Done.
 * Install the updates? Sure. It's a good idea to keep all your software current.
   * Apparently, this runs in the background, and slows down the machine considerably. The bottom icon (Circle-A) can be used open the updater to see what it's doing. Eventually it comes up with a Restart Now/Later selector. I usually pick Now rather than later.
-* Let's install the VirtualBox additions. (Including an error recovery scenario)
+* Let's install the VirtualBox additions. (Including a little error recovery scenario)
   * Click on Devices/Insert Guest additions CD Image. You may need to right-click on the VBox_GAs_ CD icon, select Open, and on the new panel select Run.
   * "Would you like to run it?" screen, select Run. FAILED: need packages gcc, make and perl.
     * Click the 9 dot search bar on the bottom left of the screen. Select XTerm, then install it and launch it.
@@ -108,4 +108,8 @@ Load the ISO image onto your virtual DVD player.
     * Verify that the Current State is the same as the snapshot by moving your cursor away from and back to the current state entry. If not, click on Current State and take yet another snapshot. (VirtualBox is not 100% glitch-free.)
   * When you want to resume, just select Current State and then the green Start arrow.
 
-Since you now know how to operate a virtual machine, these startup/boot instructions will not be repeated. The steps needed to complete the installation will be done from an xterm window. You can always use VirtualBox snapshots to recover if you make some sort of build mistake. 
+Since you now know how to operate a virtual machine, these startup/boot instructions will not be repeated. The steps needed to complete the installation will be done from an xterm window. You can always use VirtualBox snapshots to recover if you make some sort of build mistake. It's probably a good idea to play around with VirtualBox a little to get an idea of what it is and what it can do, if you don't already know.
+
+# Project installation
+Before we actually begin, I think I need to "play around" with git to see how to define an installation checkpoint. This will allow this document to be followed along with project code changes needed to make it work better.
+
