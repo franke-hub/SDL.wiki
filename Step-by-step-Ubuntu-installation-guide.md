@@ -190,9 +190,13 @@ For purposes of exposition and to make describing it easier, we're going to inst
     make 
 
     ## Build the C++ library
-    ## HOTFIX/0.0.1 >>>>>>>> (Missing ~/src/cpp/inc/pub/SNC8.h)
+
     sudo apt install libboost-all-dev libbz2-dev libncurses5-dev libx11-dev zlib1g-dev
-    ######## MARKER ########
+    ## HOTFIX/0.0.1 >>>>>>>>
+    touch ~/src/cpp/inc/pub/SNC8.h
+    ## The fix removes the include. SNC8.h is not ready for release, but Include.cpp includes it to test compile it.
+    ## HOTFIX/0.0.1 <<<<<<<<
+    ######## MARKER ######## openssl/bio.h missing
 
 
     qd lib ## or cd ~/obj/cpp/lib
