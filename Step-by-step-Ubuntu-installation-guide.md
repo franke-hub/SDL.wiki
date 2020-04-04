@@ -125,9 +125,13 @@ For purposes of exposition and to make describing it easier, we're going to inst
     git clone [https://github.com/franke-hub/Project](https://github.com/franke-hub/Project)
     ## The project is downloaded into ./Project, but we're going to use ./home
     mv Project home
+    ## The /home/data/home/.configure script doesn't do anything useful. Maybe later it will.
+
+    ## Bringup option 1: Apply work-arounds as you go, the same as specified here
     git checkout tags/0.0.0 ## (Synchronize with this version)
-    git checkout -b bringup ## (Create new branch "bringup")
-    ## The ./configure script doesn't do anything useful. Maybe later it will.
+
+    ## Bringup option 2: Bringup with fixes. (When available)
+    git checkout HOTFIX/0.0.1 ## (Synchronize with fixed version)
 
     ## Create the base environment
     cd ## (To your home directory)
@@ -152,11 +156,43 @@ For purposes of exposition and to make describing it easier, we're going to inst
 
     ## We're now ready to dive in with the new environment. Logout and login.
     ## Your xterm terminal is now a white background and black foreground
+
     rexterm -cs partner  ## Green background xterm (~/bat/rexterm is named for remote xterm)
     rexterm -cs linux    ## Blue background xterm
 
     ## Let's populate the ~/obj subdirectory
     cd ~/src/obj
     .README restore ## Unfortunately, this does not work properly (Investigating)
+    ## HOTFIX/0.0.1 >>>>>>>>
+    cd ~/obj/.git
+    touch FETCH_HEAD
+    mkdir refs; mkdir refs/head; mkdir refs/tags
+    cd ~/obj
+    git reset --hard HEAD
+    dir
+    ## You should now see directories: asm, c, cpp, .git, java, lily, make, mcs, and py and file .gitignore
+    ## HOTFIX/0.0.1 <<<<<<<<
+
+    ## Build preparation. Makeproj automatically builds dependencies from source files.
+    sudo apt install autoconf automake binutils gcc g++ gdb libtool make patch
+    cd ~/obj/cpp/Tools/Makeproj
+    ## HOTFIX/0.0.1 >>>>>>>>
+    ln -s S/Makeproj.cpp .
+    ln -s S/Makeproj.h . 
+    ## HOTFIX/0.0.1 <<<<<<<<
+    make
+    strip
+    move makeproj ~/bin/. 
+
+    ## Build the (empty) C library
+    ## ~/obj/c/lib/jpeg is unused, and removed in HOTFIX/0.0.1
+    cd ~/obj/c/lib
+    make 
+
+    ## Build the C++ library
+    ## HOTFIX/0.0.1 >>>>>>>> (Missing ~/src/cpp/inc/pub/SNC8.h)
+    sudo apt install libboost-all-dev libbz2-dev libncurses5-dev libx11-dev zlib1g-dev
+    ######## MARKER ########
 
 
+    qd lib ## or cd ~/obj/cpp/lib
