@@ -36,7 +36,7 @@ Note: The PUB version of Dispatch.h can process nearly twice as many TASK->enque
 
 Latch.h contains spin-lock latch implementations. The PUB version of Latch.h contains objects suitable for use with std::lock_guard. Spin lock latches are usually used for extremely short latch lock durations.
 
-The PUB LinkedList.h is essentially the same as the COM List.h, with the addition of an atomic list extender which significantly reduces the overhead of FIFO list operation. Providing this mechanism to the open source community is the primary reason this distribution exists. More than anything else in the distribution, it's really spiffy.
+The PUB LinkedList.h is essentially the same as the COM List.h, with the addition of an atomic list extender which significantly reduces the overhead of FIFO list operation. Providing this and the Dispatch interfaces to the open source community is one of the main reasons this distribution exists now rather than later. It's really spiffy. That said, if anyone should be really interested in using it, I'd like to build a better stress tester before that happens. Open an issue.
 
 ### The COM library
 The COM library was created first. The intent was to create a library that would be completely source compatible between operating systems. This didn't work out as well as hoped. For example, the Socket class created its own message and socket option values (largely the same as Fedora Linux) and automatically handled some common error conditions. While this worked, it was often necessary to look at the library source code to see exactly how some errors were handled. The Thread class was more successful, hiding differences between Windows and Linux implementations. This library does not use a namespace to avoid name collisions.
