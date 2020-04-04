@@ -111,5 +111,52 @@ Load the ISO image onto your virtual DVD player.
 Since you now know how to operate a virtual machine, these startup/boot instructions will not be repeated. The steps needed to complete the installation will be done from an xterm window. You can always use VirtualBox snapshots to recover if you make some sort of build mistake. It's probably a good idea to play around with VirtualBox a little to get an idea of what it is and what it can do, if you don't already know.
 
 # Project installation
-Before we actually begin, I think I need to "play around" with git to see how to define an installation checkpoint. This will allow this document to be followed along with project code changes needed to make it work better.
+Before we actually begin, I think I need to "play around" with git to see how to define an installation checkpoint. This will allow this document to be followed along with project code changes needed to make it work better. Now that that's (sort of) done, we'll continue, ignoring the automatic update procedure, documenting only what you need to do. It's up to you to decide if, and when you want to checkpoint your virtual machine image. I tend to go overboard with this, taking a lot of checkpoints that I later merge.
+
+For purposes of exposition and to make describing it easier, we're going to install this Project exactly as I would (if I wasn't able use a read-only NFS mount point.) Everything is done from an xterm console, assuming the user name "userid".
+
+    cd /home
+    sudo mkdir data
+    sudo chown userid:userid data 
+    cd data
+
+    ## Clone the project
+    sudo apt install git 
+    git clone [https://github.com/franke-hub/Project](https://github.com/franke-hub/Project)
+    ## The project is downloaded into ./Project, but we're going to use ./home
+    mv Project home
+    git checkout tags/0.0.0 ## (Synchronize with this version)
+    git checkout -b bringup ## (Create new branch "bringup")
+    ## The ./configure script doesn't do anything useful. Maybe later it will.
+
+    ## Create the base environment
+    cd ## (To your home directory)
+    mkdir bin
+    mkdir obj; mkdir obj/.git
+    ln -s /home/data .
+    ln -s /home/data/home/bat .
+    ln -s /home/data/home/src .
+    ln -s /home/data/home/usr .
+
+    ## There are a lot of broken links into /home/data/home/usr, which is now also ~/usr/.
+    cat usr/.README ## Explains why
+
+    ## This step sets up the home environment for MY personal preferences. Tailor to your own liking instead.
+    cd bat/.home
+    . .bash_aliases ## Personal preferences, but this document now assumes you're using them
+    copy .bash* .exrc .gitconfig .profile .Xresources ~/.
+    ## (overwrite)
+    sudo touch /etc/RO
+    sudo chmod a-w /etc/RO
+    ## ~/.bash_history now doesn't save anything. Another personal preference.
+
+    ## We're now ready to dive in with the new environment. Logout and login.
+    ## Your xterm terminal is now a white background and black foreground
+    rexterm -cs partner  ## Green background xterm (~/bat/rexterm is named for remote xterm)
+    rexterm -cs linux    ## Blue background xterm
+
+    ## Let's populate the ~/obj subdirectory
+    cd ~/src/obj
+    .README restore ## Unfortunately, this does not work properly (Investigating)
+
 
