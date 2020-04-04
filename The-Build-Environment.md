@@ -1,3 +1,5 @@
+Look at the Step by Step Ubuntu Installation Guide too. It has a lot of detail. You can also look at "~/src/log/howto/howto.installLinux.log" which is my installation cheat sheet. This guide is incomplete at least in that it doesn't deal with some ~/obj issues. It hasn't been tested, and we all know what that means.
+
 We assume that you have a good working knowledge of Cygwin and/or Linux and are comfortable working in a command prompt environment.
 Create a project subdirectory, the place where you want this repository to reside.
 For exposition purposes, we'll call that subdirectory ~/project.
