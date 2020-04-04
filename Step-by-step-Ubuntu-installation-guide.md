@@ -153,16 +153,23 @@ For purposes of exposition and to make describing it easier, we're going to inst
     sudo touch /etc/RO
     sudo chmod a-w /etc/RO
     ## ~/.bash_history now doesn't save anything. Another personal preference.
+    ## To follow along however, you'll need at least:
+    ##    .:~/bin:~/bat in your PATH environment variable. I've only tested when these are the first three.
+    ##    To have invoked "source ~/bat/bash_common"
+    ## I'm going to warn you (twice) when I use commands or aliases.
+    ## But, for "move", I'm only going to tell you that it's not a mistake.
+    ## (My usage of scripts and aliases is sometimes too ingrained for me to notice when I use them.)
 
     ## We're now ready to dive in with the new environment. Logout and login.
-    ## Your xterm terminal is now a white background and black foreground
-
+    ## Your xterm terminal is (should now be) a white background and black foreground
     rexterm -cs partner  ## Green background xterm (~/bat/rexterm is named for remote xterm)
     rexterm -cs linux    ## Blue background xterm
+    ## You might want to look at the ~/bat scripts that might interest you.
+    ## Recommended: bash_common, ftool, rgrep, and rexterm. You might want to tweak the "f.*" scripts.
 
     ## Let's populate the ~/obj subdirectory
     cd ~/src/obj
-    .README restore ## Unfortunately, this does not work properly (Investigating)
+    .README restore ## FAILS w/o HOTFIX/0.0.1 
     ## HOTFIX/0.0.1 >>>>>>>>
     cd ~/obj/.git
     touch FETCH_HEAD
@@ -173,13 +180,13 @@ For purposes of exposition and to make describing it easier, we're going to inst
     ## You should now see directories: asm, c, cpp, .git, java, lily, make, mcs, and py and file .gitignore
     ## HOTFIX/0.0.1 <<<<<<<<
 
-    ## Build preparation. Makeproj automatically builds dependencies from source files.
+    ## Build preparation. The resultant makeproj automatically builds dependencies from source files.
     sudo apt install autoconf automake binutils gcc g++ gdb libtool make patch
     cd ~/obj/cpp/Tools/Makeproj
-    ## HOTFIX/0.0.1 >>>>>>>>
+    ## HOTFIX/0.0.1 >>>>>>>> (Should fix this if you've done the "~/src/obj: .README restore" step)
     ln -s S/Makeproj.cpp .
     ln -s S/Makeproj.h . 
-    ## HOTFIX/0.0.1 <<<<<<<<
+    ## HOTFIX/0.0.1 <<<<<<<< (
     make
     strip
     move makeproj ~/bin/. 
@@ -190,13 +197,60 @@ For purposes of exposition and to make describing it easier, we're going to inst
     make 
 
     ## Build the C++ library
-
-    sudo apt install libboost-all-dev libbz2-dev libncurses5-dev libx11-dev zlib1g-dev
-    ## HOTFIX/0.0.1 >>>>>>>>
+    sudo apt install libboost-all-dev libbz2-dev libncurses5-dev libssl-dev libx11-dev zlib1g-dev
+    ## HOTFIX/0.0.1 >>>>>>>> (Updates ~/src/cpp/lib/pub/Include.cpp instead)
     touch ~/src/cpp/inc/pub/SNC8.h
-    ## The fix removes the include. SNC8.h is not ready for release, but Include.cpp includes it to test compile it.
+    ## SNC8.h is locally compile tested, but not ready for release and .gitignore-d.
     ## HOTFIX/0.0.1 <<<<<<<<
-    ######## MARKER ######## openssl/bio.h missing
 
+    qd lib ## (or cd ~/obj/cpp/lib)
+    ## qd is quick directory, found in ~/bat/f.nickdir, included from ~/bat/bash_common via ~/.bashrc
+    ## If you've followed the build instructions, you've done everything needed to:
+    make
+    ## Which creates a set of libraries. There are additional prereqs for some samples.
+    ## I have a build how-to file which lists them, but won't test compile everything.
+    ## But we will test part of the latest and greatest of my libraries
 
-    qd lib ## or cd ~/obj/cpp/lib
+    ## Testing one of the libraries, pub. All libraries have a similar test structure.
+    ## (You are still in ~/obj/cpp/lib, in which "S" is a link to ~/src/cpp/lib.)
+    cd pub/Test
+    dir ## "ls -alF" if for some reason your environment is incomplete.
+    ## Here's where these (indirect) links lead: (based on ~ equivalent to /home/data/home)
+    ##   H -> ~/src/cpp/inc ## The include library
+    ##   L -> ~/obj/cpp/lib ## Where you just built the libraries
+    ##   M -> ~/src/cpp/ctl/BSD ## The Makefile controls
+    ##   Makefile -> (obvious)  ## The standard Makefile
+    ##   S -> ~/src/cpp/lib/pub/Test ## The source directory
+    ##   utf8.sh -> (obvious) ## A script maintained as source
+    ## Why isn't doit maintained as source? These things happen.
+    ## Let the testing begin!
+    make ## (Only compiles a test we're not interested in)
+    make all
+    ## HOTFIX/0.0.1 >>>>>>>> (Updates .gitignore to include the UNTESTED file)
+    touch ~/src/cpp/inc/pub/memory.h ## It doesn't need content
+    ## HOTFIX/0.0.1 <<<<<<<<
+    make all
+    
+    Enviro ## Uninteresting.
+    Quick --all (--debug=4) ## Tests that graduated from Dirty. Note "--all" doesn't really mean all. (See --help)
+    Test_bug ## Tests ../S/Debug.cpp ## "debug.out" is the trace file in question. 
+    TestDisp ## Tests ../S/Dispatch.cpp and Worker.cpp ## The reason I'm working hard to get this ready.
+    ## Interfaces defined in ~/src/cpp/inc/pub/Dispatch* and Worker.h
+    ## Runs slowly virtualized. My current bare metal results for "TestDisp --time" are in S/.TIMING
+    ## See ~/src/cpp/Brian/. for the current migration of ~/src/cpp/Wilbur/., which uses similar interfaces
+    ##     found in ~/src/cpp/inc/com/Dispatch* 
+    TestLink ## Tests ../S/LinkedList and associated interface definitions.
+    ## TestDisp relies on its AU_List functionality, vastly improved over the com library.
+    TestMisc ## Tests miscellaneous functionality. Maybe TestMisc an Quick should be combined.
+    TestPerf ## Is for machine to machine comparison.
+    ## For me: VirtualBox on Windows: 12-13M/sec; Windows: 17-18M/sec; Linux: 33-30M/sec (doubles slower)
+    Test_Thr ## Tests threading, lightly stressing.
+
+    make clean ## Does some cleanup
+    make pristine ## Does all cleanup, usually. Some source Makefiles forget locally unique items. 
+
+This (almost) concludes the bringup section, which builds and tests the C++ libraries, which I view as the most important and are needed to run and test the program packages in ~/src/cpp/. All the source libraries are similarly structured. Sources are designed to reside on a read-only filesystem, compiled and run from the associated (local) filesystem at ~/obj/.
+
+For the additional prerequisites, the documentation I use to bring up new virtual machines is included. All the prerequisites are included (after HOTFIX/0.0.1) in ~/src/log/howto/howto.installLinux.log. There's more than you need in there. You do need to know the IP addresses your internet provider supplies for name servers, and I changed the name of my linux machine that hosts /home/data on a read-only filesystem that virtual machines use. I use static IP addresses for all linux machines of interest to linux hosts. I also included the (slightly modified) .BACKUP.sh script I use to synchronize my /home/data information between machines. /home/data/home is now safely backed up in one way or another on multiple external sites (and every year or so /home/data is copied to a DVD or two and put in a safety deposit box.)
+
+HOTFIX/0.0.1 has been pushed and synchronized with the maint and master branches. It's accuracy and completeness has not been verified.
