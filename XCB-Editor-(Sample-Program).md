@@ -12,4 +12,4 @@ Cygwin prerequisite packages: libxcb-devel and libxcb-xfixes-devel. (Providing /
 
 The packages intended to be part of the Editor are in ~/src/cpp/Xcb/Edit, and those which might eventually become part of an XCB library are in ~/src/cpp/Xcb/Edit/Xcb. I normally use an xterm window in ~/src/cpp/Xcb/Edit/Xcb for source editing. Soft links allow all files to be edited from there.
 
-As usual when new object sub-directories are added, the updated ~/obj/.git directory is maintained is ~/src/obj. Use ``~/src/obj/.README restore'' to update your ~/obj development tree, then compilation is done as usual from ~/obj/cpp/Xcb/Edit.
+As usual when new object sub-directories are added, the updated ~/obj/.git directory is maintained is ~/src/obj. Use the .README restore script found there to update your ~/obj development tree, then compilation is done as usual from ~/obj/cpp/Xcb/Edit.
