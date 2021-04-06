@@ -197,7 +197,9 @@ For purposes of exposition and to make describing it easier, we're going to inst
     make 
 
     ## Build the C++ library
-    sudo apt install libboost-all-dev libbz2-dev libncurses5-dev libssl-dev libx11-dev zlib1g-dev
+    sudo apt install libboost-all-dev libbz2-dev libncurses5-dev libx11-dev zlib1g-dev
+    sudo apt install openssl libssl-dev
+    sudo apt install libxcb-image0-dev libxcb-xfixes0-dev 
     ## HOTFIX/0.0.1 >>>>>>>> (Updates ~/src/cpp/lib/pub/Include.cpp instead)
     touch ~/src/cpp/inc/pub/SNC8.h
     ## SNC8.h is locally compile tested, but not ready for release and .gitignore-d.
